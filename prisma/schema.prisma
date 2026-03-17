@@ -1,0 +1,29 @@
+// Prisma schema for Cordoza Electric
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/cordoza_electric/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+// Contact form submissions
+model ContactSubmission {
+  id          String   @id @default(cuid())
+  firstName   String
+  lastName    String?
+  email       String
+  phone       String?
+  projectType String   // Residential, Commercial, Multifamily, Industrial, Not sure
+  message     String   @db.Text
+  status      String   @default("new") // new, contacted, completed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+  @@map("contact_submissions")
+}
